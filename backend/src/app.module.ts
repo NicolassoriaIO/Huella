@@ -4,6 +4,7 @@ import { AppService } from './app.service.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { RefugiosModule } from './refugios/refugios.module.js';
+import { AnimalesModule } from './animales/animales.module.js';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { RefugiosModule } from './refugios/refugios.module.js';
     }),
 
     RefugiosModule,
+    AnimalesModule,
     
   ],
   

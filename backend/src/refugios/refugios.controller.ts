@@ -6,7 +6,7 @@ export class RefugiosController{
 constructor(private readonly refugiosService: RefugiosService){}
 @Get()
 listar(){
-   return this.refugiosService.listarActivos()
+   return this.refugiosService.listarActivos();
 }
 
 }
