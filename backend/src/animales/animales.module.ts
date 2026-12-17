@@ -10,6 +10,7 @@ import { AnimalesController } from "./animales.controller.js";
     ],
     providers: [AnimalesService],
     controllers:[AnimalesController],
+    exports: [AnimalesService],
 })
 
 export class AnimalesModule{
