@@ -6,6 +6,7 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { RefugiosModule } from './refugios/refugios.module.js';
 import { AnimalesModule } from './animales/animales.module.js';
 import { SolicitudesModule } from './solicitudes/solicitudes.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 @Module({
   imports: [
@@ -34,7 +35,8 @@ import { SolicitudesModule } from './solicitudes/solicitudes.module.js';
 
     RefugiosModule,
     AnimalesModule,
-    SolicitudesModule
+    SolicitudesModule,
+    AuthModule
   ],
   
   controllers: [AppController],

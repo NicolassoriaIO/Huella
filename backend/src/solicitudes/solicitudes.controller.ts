@@ -9,7 +9,7 @@ export class SolicitudesController{
     ){}
 
     @Post()
-    crearSolicitudDto(@Body() dto: CrearSolicitudDto){
+    crear(@Body() dto: CrearSolicitudDto){
         return this.solicitudesService.crear(dto);
     }
 }
