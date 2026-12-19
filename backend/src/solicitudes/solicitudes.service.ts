@@ -17,7 +17,7 @@ export class SolicitudesService{
         await this.animalesService.buscarDisponiblePorId(datos.animalId);
         } catch (error) {
             if(error instanceof NotFoundException){
-                throw new ConflictException("El animal no está disponible para recibir solicitudes");
+                throw new  BadRequestException("El animal no está disponible para recibir solicitudes");
             }
             throw error;
         }

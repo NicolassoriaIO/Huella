@@ -5,6 +5,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { RefugiosModule } from './refugios/refugios.module.js';
 import { AnimalesModule } from './animales/animales.module.js';
+import { SolicitudesModule } from './solicitudes/solicitudes.module.js';
 
 @Module({
   imports: [
@@ -33,7 +34,7 @@ import { AnimalesModule } from './animales/animales.module.js';
 
     RefugiosModule,
     AnimalesModule,
-    
+    SolicitudesModule
   ],
   
   controllers: [AppController],
