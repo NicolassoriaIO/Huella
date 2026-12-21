@@ -147,7 +147,17 @@ export function Login() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-xs text-secundario">
+        <p className="mt-6 text-center text-sm text-secundario">
+          ¿Tu refugio todavía no está registrado?{" "}
+          <Link
+            to="/registro-refugio"
+            className="font-bold text-primario transition hover:text-primario-oscuro"
+          >
+            Registralo acá
+          </Link>
+        </p>
+
+        <p className="mt-3 text-center text-xs text-secundario">
           <Link
             to="/catalogo"
             className="font-semibold text-primario transition hover:text-primario-oscuro"

@@ -66,8 +66,8 @@ export function AdminRefugios() {
       );
       setExito(
         activoNuevo
-          ? "Refugio activado. Ya puede aparecer en el catálogo público."
-          : "Refugio desactivado. Sus animales no se mostrarán en el catálogo público.",
+          ? "Refugio activado. Su cuenta de acceso ya puede iniciar sesión y puede aparecer en el catálogo público."
+          : "Refugio desactivado. Su cuenta de acceso quedó inhabilitada y sus animales no se muestran en el catálogo público.",
       );
     } catch (errorCapturado) {
       setErrorAccion(
@@ -92,8 +92,9 @@ export function AdminRefugios() {
           Refugios registrados
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/80">
-          Desde acá podés activar o desactivar refugios. Solo los refugios
-          activos aparecen en el catálogo público y muestran sus animales.
+          Desde acá podés activar o desactivar refugios. Al activar un refugio
+          también se habilita su cuenta de acceso; solo los refugios activos
+          aparecen en el catálogo público y muestran sus animales.
         </p>
       </div>
 

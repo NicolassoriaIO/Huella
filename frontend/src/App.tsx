@@ -11,6 +11,7 @@ import { Login } from "./paginas/Login";
 import { NoEncontrada } from "./paginas/NoEncontrada";
 import { PanelAnimales } from "./paginas/PanelAnimales";
 import { PanelSolicitudes } from "./paginas/PanelSolicitudes";
+import { RegistroRefugio } from "./paginas/RegistroRefugio";
 import { Solicitud } from "./paginas/Solicitud";
 
 function App() {
@@ -27,6 +28,10 @@ function App() {
               element={<Solicitud />}
             />
             <Route path="/login" element={<Login />} />
+            <Route
+              path="/registro-refugio"
+              element={<RegistroRefugio />}
+            />
 
             <Route element={<RutaProtegida />}>
               <Route path="/panel/animales" element={<PanelAnimales />} />

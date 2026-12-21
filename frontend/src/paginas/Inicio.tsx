@@ -116,7 +116,7 @@ export function Inicio() {
             🐾
           </span>
 
-          <div className="relative grid gap-10 px-6 pt-10 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:px-14 lg:pt-16">
+          <div className="relative grid gap-10 px-6 pt-10 sm:px-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:px-14 lg:pt-16">
             <div>
               <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-bold ring-1 ring-white/25">
                 <span aria-hidden="true">📍</span> Hecho en Santa Cruz de la
@@ -170,45 +170,12 @@ export function Inicio() {
               </div>
             </div>
 
-            <div
-              className="relative mx-auto h-[390px] w-full max-w-md"
-              aria-hidden="true"
-            >
-              <div className="absolute right-0 top-2 w-[16rem] rotate-2 rounded-[2rem] bg-white p-4 text-texto shadow-2xl sm:w-[17rem]">
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-superficie px-2.5 py-1 text-[10px] font-bold text-primario">
-                    DISPONIBLE
-                  </span>
-                  <img src="/logo-huella.svg" alt="" className="h-7 w-7" />
-                </div>
-                <div className="mt-3 flex h-36 items-center justify-center rounded-2xl bg-superficie text-6xl">
-                  🐾
-                </div>
-                <div className="mt-3">
-                  <p className="text-lg font-extrabold">Luna</p>
-                  <p className="text-xs text-secundario">
-                    Gato · Refugio Amanecer
-                  </p>
-                </div>
-                <div className="mt-3 rounded-full bg-primario px-3 py-2 text-center text-xs font-bold text-white">
-                  Quiero adoptar
-                </div>
-              </div>
-
-              <div className="absolute bottom-3 left-0 w-48 -rotate-3 rounded-3xl bg-fondo p-4 text-texto shadow-xl">
-                <p className="text-[10px] font-bold uppercase tracking-wide text-primario">
-                  Solicitud recibida
-                </p>
-                <p className="mt-1 text-sm font-extrabold">Una nueva familia</p>
-                <p className="mt-1 text-xs leading-relaxed text-secundario">
-                  Está pendiente de revisión por el refugio.
-                </p>
-                <div className="mt-3 flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-primario" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-superficie" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-superficie" />
-                </div>
-              </div>
+            <div className="relative mx-auto w-full max-w-xl">
+              <img
+                src="/familia-mascotas.svg"
+                alt="Una familia compartiendo el hogar con su perro y su gato"
+                className="w-full drop-shadow-2xl"
+              />
             </div>
           </div>
         </section>

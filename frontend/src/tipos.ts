@@ -53,6 +53,16 @@ export interface Credenciales {
   password: string;
 }
 
+export interface RegistroRefugioDatos {
+  nombre: string;
+  ciudad: string;
+  telefono: string;
+  correoContacto: string;
+  descripcion?: string;
+  correoAcceso: string;
+  password: string;
+}
+
 export interface CrearSolicitudDatos {
   animalId: number;
   nombre: string;

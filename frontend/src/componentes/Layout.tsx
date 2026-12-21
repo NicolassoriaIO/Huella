@@ -25,20 +25,6 @@ export function Layout() {
   return (
     <div className="flex min-h-screen flex-col bg-fondo text-texto">
       <header className="sticky top-0 z-20 border-b border-[#e7eee9] bg-white/95 backdrop-blur">
-        <div className="bg-primario text-white">
-          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-[11px] font-semibold sm:px-6 sm:text-xs">
-            <p className="tracking-wide">
-              Adopción responsable en Santa Cruz de la Sierra
-            </p>
-            <Link
-              to="/catalogo"
-              className="rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold transition hover:bg-white/25 sm:text-xs"
-            >
-              Ver animales
-            </Link>
-          </div>
-        </div>
-
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5">
             <img
