@@ -19,7 +19,9 @@ export function Login() {
   const [error, setError] = useState<string | null>(null);
 
   const estadoUbicacion = ubicacion.state as { desde?: string } | null;
-  const destino = estadoUbicacion?.desde ?? "/panel/animales";
+  const destinoBase = estadoUbicacion?.desde ?? "/panel/animales";
+  const destino =
+    usuario?.rol === "ADMIN" ? "/admin/refugios" : destinoBase;
 
   if (cargando) {
     return <EstadoCarga mensaje="Verificando sesión..." />;
@@ -35,11 +37,17 @@ export function Login() {
     setError(null);
 
     try {
-      await iniciarSesion({
+      const usuarioActual = await iniciarSesion({
         correo: correo.trim().toLowerCase(),
         password,
       });
-      navegar(destino, { replace: true });
+      const destinoFinal =
+        usuarioActual.rol === "ADMIN"
+          ? "/admin/refugios"
+          : usuarioActual.refugioId === null
+            ? "/"
+            : destinoBase;
+      navegar(destinoFinal, { replace: true });
     } catch (errorCapturado) {
       setError(
         errorCapturado instanceof Error

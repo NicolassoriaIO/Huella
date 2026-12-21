@@ -1,7 +1,9 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 import { Layout } from "./componentes/Layout";
+import { RutaAdmin } from "./componentes/RutaAdmin";
 import { RutaProtegida } from "./componentes/RutaProtegida";
 import { SesionProvider } from "./contexto/SesionProvider";
+import { AdminRefugios } from "./paginas/AdminRefugios";
 import { Catalogo } from "./paginas/Catalogo";
 import { FichaAnimal } from "./paginas/FichaAnimal";
 import { Inicio } from "./paginas/Inicio";
@@ -32,6 +34,10 @@ function App() {
                 path="/panel/solicitudes"
                 element={<PanelSolicitudes />}
               />
+            </Route>
+
+            <Route element={<RutaAdmin />}>
+              <Route path="/admin/refugios" element={<AdminRefugios />} />
             </Route>
 
             <Route path="*" element={<NoEncontrada />} />

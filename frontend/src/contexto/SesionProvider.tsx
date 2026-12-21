@@ -56,6 +56,7 @@ export function SesionProvider({ children }: Props) {
   const iniciarSesion = useCallback(async (credenciales: Credenciales) => {
     const respuesta = await iniciarSesionApi(credenciales);
     setUsuario(respuesta.usuario);
+    return respuesta.usuario;
   }, []);
 
   const cerrarSesion = useCallback(async () => {

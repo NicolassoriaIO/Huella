@@ -16,5 +16,9 @@ export function RutaProtegida() {
     );
   }
 
+  if (usuario.rol === "ADMIN") {
+    return <Navigate to="/admin/refugios" replace />;
+  }
+
   return <Outlet />;
 }

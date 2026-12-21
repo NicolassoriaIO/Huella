@@ -17,6 +17,26 @@ export function crearAnimal(datos: CrearAnimalDatos): Promise<Animal> {
   });
 }
 
+export function cambiarEstadoAnimal(
+  id: number,
+  estado: "EN_RECUPERACION" | "DISPONIBLE",
+): Promise<Animal> {
+  return solicitar<Animal>(`/panel/animales/${id}/estado`, {
+    method: "PATCH",
+    body: JSON.stringify({ estado }),
+  });
+}
+
+export function cambiarPublicacionAnimal(
+  id: number,
+  publicado: boolean,
+): Promise<Animal> {
+  return solicitar<Animal>(`/panel/animales/${id}/publicacion`, {
+    method: "PATCH",
+    body: JSON.stringify({ publicado }),
+  });
+}
+
 export function listarSolicitudesPanel(): Promise<Solicitud[]> {
   return solicitar<Solicitud[]>("/panel/solicitudes");
 }

@@ -1,17 +1,17 @@
 import { Module } from "@nestjs/common";
 import { TypeOrmModule } from "@nestjs/typeorm";
+import { AuthModule } from "../auth/auth.module.js";
+import { AdminRefugiosController } from "./admin-refugios.controller.js";
 import { Refugio } from "./entities/refugio.entity.js";
-import { RefugiosService } from "./refugios.service.js";
 import { RefugiosController } from "./refugios.controller.js";
-
+import { RefugiosService } from "./refugios.service.js";
 
 @Module({
     imports: [
-        TypeOrmModule.forFeature([Refugio])
+        TypeOrmModule.forFeature([Refugio]),
+        AuthModule,
     ],
-    providers: [RefugiosService], 
-    controllers: [RefugiosController],
+    providers: [RefugiosService],
+    controllers: [RefugiosController, AdminRefugiosController],
 })
-export class RefugiosModule{
-
-}
+export class RefugiosModule {}

@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { crearAnimal, listarAnimalesPanel } from "../api/panel.api";
+import {
+  cambiarEstadoAnimal,
+  cambiarPublicacionAnimal,
+  crearAnimal,
+  listarAnimalesPanel,
+} from "../api/panel.api";
 import { EstadoCarga } from "../componentes/EstadoCarga";
 import { EtiquetaEstado } from "../componentes/EtiquetaEstado";
 import { ImagenAnimal } from "../componentes/ImagenAnimal";
@@ -37,6 +42,8 @@ export function PanelAnimales() {
     useState<FormularioAnimal>(FORMULARIO_VACIO);
   const [guardando, setGuardando] = useState(false);
   const [errorFormulario, setErrorFormulario] = useState<string | null>(null);
+  const [errorAccion, setErrorAccion] = useState<string | null>(null);
+  const [actualizandoId, setActualizandoId] = useState<number | null>(null);
   const [recarga, setRecarga] = useState(0);
 
   useEffect(() => {
@@ -125,6 +132,57 @@ export function PanelAnimales() {
     }
   }
 
+  async function manejarCambioEstado(
+    id: number,
+    estado: "EN_RECUPERACION" | "DISPONIBLE",
+  ) {
+    setActualizandoId(id);
+    setErrorAccion(null);
+    setExito(null);
+
+    try {
+      const actualizado = await cambiarEstadoAnimal(id, estado);
+      setAnimales((previos) =>
+        previos.map((animal) => (animal.id === id ? actualizado : animal)),
+      );
+      setExito("Estado del animal actualizado.");
+    } catch (errorCapturado) {
+      setErrorAccion(
+        errorCapturado instanceof Error
+          ? errorCapturado.message
+          : "No se pudo cambiar el estado del animal.",
+      );
+    } finally {
+      setActualizandoId(null);
+    }
+  }
+
+  async function manejarCambioPublicacion(id: number, publicado: boolean) {
+    setActualizandoId(id);
+    setErrorAccion(null);
+    setExito(null);
+
+    try {
+      const actualizado = await cambiarPublicacionAnimal(id, publicado);
+      setAnimales((previos) =>
+        previos.map((animal) => (animal.id === id ? actualizado : animal)),
+      );
+      setExito(
+        publicado
+          ? "Animal publicado. Para aparecer en el catálogo también debe estar disponible."
+          : "Animal despublicado. Ya no se mostrará en el catálogo.",
+      );
+    } catch (errorCapturado) {
+      setErrorAccion(
+        errorCapturado instanceof Error
+          ? errorCapturado.message
+          : "No se pudo cambiar la publicación del animal.",
+      );
+    } finally {
+      setActualizandoId(null);
+    }
+  }
+
   return (
     <div className="space-y-7">
       <div className="flex flex-wrap items-end justify-between gap-5 rounded-[2.5rem] bg-superficie p-6 sm:p-9">
@@ -159,6 +217,8 @@ export function PanelAnimales() {
           {exito}
         </div>
       )}
+
+      {errorAccion !== null && <MensajeError mensaje={errorAccion} />}
 
       {mostrarFormulario && (
         <section className="rounded-[2.5rem] border border-black/5 bg-white p-6 shadow-sm sm:p-9">
@@ -369,6 +429,88 @@ export function PanelAnimales() {
                 <p className="mt-4 text-xs text-secundario">
                   Registrado el {formatearFecha(animal.creadoEn)}
                 </p>
+
+                {(() => {
+                  const actualizando = actualizandoId === animal.id;
+                  const esAdoptado = animal.estado === "ADOPTADO";
+                  const visibleEnCatalogo =
+                    animal.publicado && animal.estado === "DISPONIBLE";
+
+                  return (
+                    <div className="mt-4 space-y-3 border-t border-[#e6eee9] pt-4">
+                      <div>
+                        <label
+                          htmlFor={`estado-animal-${animal.id}`}
+                          className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-secundario"
+                        >
+                          Estado
+                        </label>
+                        <select
+                          id={`estado-animal-${animal.id}`}
+                          value={animal.estado}
+                          disabled={actualizando || esAdoptado}
+                          onChange={(evento) => {
+                            void manejarCambioEstado(
+                              animal.id,
+                              evento.target.value as
+                                | "EN_RECUPERACION"
+                                | "DISPONIBLE",
+                            );
+                          }}
+                          className="w-full rounded-xl border border-[#cfdcd5] bg-white px-3 py-2 text-sm font-semibold text-texto outline-none transition focus:border-primario focus:ring-2 focus:ring-primario/15 disabled:cursor-not-allowed disabled:bg-fondo disabled:text-secundario"
+                        >
+                          <option value="EN_RECUPERACION">
+                            En recuperación
+                          </option>
+                          <option value="DISPONIBLE">Disponible</option>
+                          {esAdoptado && (
+                            <option value="ADOPTADO">Adoptado</option>
+                          )}
+                        </select>
+                      </div>
+
+                      <button
+                        type="button"
+                        disabled={
+                          actualizando || (esAdoptado && !animal.publicado)
+                        }
+                        onClick={() => {
+                          void manejarCambioPublicacion(
+                            animal.id,
+                            !animal.publicado,
+                          );
+                        }}
+                        className={
+                          animal.publicado
+                            ? "inline-flex w-full items-center justify-center rounded-full border border-primario/25 bg-white px-4 py-2.5 text-sm font-bold text-primario transition hover:bg-superficie disabled:cursor-not-allowed disabled:opacity-60"
+                            : "inline-flex w-full items-center justify-center rounded-full bg-primario px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-primario-oscuro disabled:cursor-not-allowed disabled:opacity-60"
+                        }
+                      >
+                        {actualizando
+                          ? "Actualizando..."
+                          : animal.publicado
+                            ? "Despublicar"
+                            : "Publicar"}
+                      </button>
+
+                      {visibleEnCatalogo ? (
+                        <p className="text-xs font-semibold text-primario">
+                          Visible en el catálogo público.
+                        </p>
+                      ) : animal.publicado ? (
+                        <p className="text-xs leading-relaxed text-secundario">
+                          Publicado, pero no se muestra hasta que el estado sea
+                          Disponible.
+                        </p>
+                      ) : (
+                        <p className="text-xs leading-relaxed text-secundario">
+                          Para aparecer en el catálogo debe estar Disponible y
+                          publicado.
+                        </p>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             </article>
           ))}

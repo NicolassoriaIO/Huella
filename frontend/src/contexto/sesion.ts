@@ -4,7 +4,7 @@ import type { Credenciales, Usuario } from "../tipos";
 export interface ContextoSesion {
   usuario: Usuario | null;
   cargando: boolean;
-  iniciarSesion: (credenciales: Credenciales) => Promise<void>;
+  iniciarSesion: (credenciales: Credenciales) => Promise<Usuario>;
   cerrarSesion: () => Promise<void>;
   recargarSesion: () => Promise<void>;
 }

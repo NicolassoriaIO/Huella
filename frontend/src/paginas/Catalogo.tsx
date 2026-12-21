@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { listarAnimales } from "../api/animales.api";
 import { listarRefugios } from "../api/refugios.api";
 import { EstadoCarga } from "../componentes/EstadoCarga";
@@ -18,12 +18,26 @@ const opcionesFiltro: { valor: FiltroEspecie; etiqueta: string }[] = [
 ];
 
 export function Catalogo() {
+  const [parametros, setParametros] = useSearchParams();
+  const especieParam = parametros.get("especie");
+  const filtro: FiltroEspecie =
+    especieParam === "PERRO" || especieParam === "GATO"
+      ? especieParam
+      : "TODAS";
+
   const [animales, setAnimales] = useState<Animal[]>([]);
   const [refugios, setRefugios] = useState<Refugio[]>([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [filtro, setFiltro] = useState<FiltroEspecie>("TODAS");
   const [recarga, setRecarga] = useState(0);
+
+  function cambiarFiltro(valor: FiltroEspecie) {
+    if (valor === "TODAS") {
+      setParametros({});
+    } else {
+      setParametros({ especie: valor });
+    }
+  }
 
   useEffect(() => {
     let activo = true;
@@ -128,7 +142,7 @@ export function Catalogo() {
             <button
               key={opcion.valor}
               type="button"
-              onClick={() => setFiltro(opcion.valor)}
+              onClick={() => cambiarFiltro(opcion.valor)}
               className={`rounded-full px-4 py-2 transition ${
                 filtro === opcion.valor
                   ? "bg-primario text-white shadow-sm"
