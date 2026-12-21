@@ -25,7 +25,7 @@ const FORMULARIO_VACIO: FormularioAnimal = {
 };
 
 const claseInput =
-  "w-full rounded-xl border border-[#cfdcd5] bg-white px-3.5 py-2.5 text-sm text-texto outline-none transition placeholder:text-secundario/70 focus:border-primario focus:ring-2 focus:ring-primario/15";
+  "w-full rounded-2xl border border-[#cfdcd5] bg-white px-4 py-3 text-sm text-texto outline-none transition placeholder:text-secundario/70 focus:border-primario focus:ring-2 focus:ring-primario/15";
 
 export function PanelAnimales() {
   const [animales, setAnimales] = useState<Animal[]>([]);
@@ -127,12 +127,12 @@ export function PanelAnimales() {
 
   return (
     <div className="space-y-7">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-5 rounded-[2.5rem] bg-superficie p-6 sm:p-9">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-primario">
+          <p className="text-xs font-bold uppercase tracking-widest text-primario">
             Panel del refugio
           </p>
-          <h1 className="mt-1 text-2xl font-bold text-texto sm:text-3xl">
+          <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-texto sm:text-4xl">
             Animales del refugio
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-secundario">
@@ -145,7 +145,7 @@ export function PanelAnimales() {
         <button
           type="button"
           onClick={alternarFormulario}
-          className="inline-flex items-center justify-center rounded-xl bg-primario px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primario-oscuro"
+          className="inline-flex items-center justify-center rounded-full bg-primario px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-primario-oscuro"
         >
           {mostrarFormulario ? "Cerrar formulario" : "Nuevo animal"}
         </button>
@@ -161,8 +161,8 @@ export function PanelAnimales() {
       )}
 
       {mostrarFormulario && (
-        <section className="rounded-3xl border border-black/5 bg-white p-5 shadow-sm sm:p-7">
-          <h2 className="text-lg font-bold text-texto">Nuevo animal</h2>
+        <section className="rounded-[2.5rem] border border-black/5 bg-white p-6 shadow-sm sm:p-9">
+          <h2 className="text-2xl font-extrabold text-texto">Nuevo animal</h2>
           <p className="mt-1 text-sm text-secundario">
             Completá la ficha básica. El refugio se asigna automáticamente
             desde tu sesión.
@@ -284,14 +284,14 @@ export function PanelAnimales() {
               <button
                 type="submit"
                 disabled={guardando}
-                className="inline-flex items-center justify-center rounded-xl bg-primario px-5 py-3 text-sm font-semibold text-white transition hover:bg-primario-oscuro disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center rounded-full bg-primario px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-primario-oscuro disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {guardando ? "Guardando..." : "Guardar animal"}
               </button>
               <button
                 type="button"
                 onClick={alternarFormulario}
-                className="inline-flex items-center justify-center rounded-xl border border-primario/20 bg-white px-5 py-3 text-sm font-semibold text-primario transition hover:bg-superficie"
+                className="inline-flex items-center justify-center rounded-full border border-primario/20 bg-white px-6 py-3 text-sm font-bold text-primario transition hover:bg-superficie"
               >
                 Cancelar
               </button>
@@ -308,7 +308,7 @@ export function PanelAnimales() {
           onReintentar={() => setRecarga((valor) => valor + 1)}
         />
       ) : animales.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-primario/20 bg-white p-10 text-center">
+        <div className="rounded-[2rem] border border-dashed border-primario/20 bg-white p-10 text-center shadow-sm">
           <p className="text-lg font-semibold text-texto">
             Tu refugio todavía no tiene animales registrados
           </p>
@@ -318,7 +318,7 @@ export function PanelAnimales() {
           <button
             type="button"
             onClick={() => setMostrarFormulario(true)}
-            className="mt-5 inline-flex items-center justify-center rounded-xl bg-primario px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primario-oscuro"
+            className="mt-5 inline-flex items-center justify-center rounded-full bg-primario px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-primario-oscuro"
           >
             Crear el primer animal
           </button>
@@ -328,7 +328,7 @@ export function PanelAnimales() {
           {animales.map((animal) => (
             <article
               key={animal.id}
-              className="overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm"
+              className="overflow-hidden rounded-[2rem] border border-black/5 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             >
               <ImagenAnimal
                 fotoUrl={animal.fotoUrl}

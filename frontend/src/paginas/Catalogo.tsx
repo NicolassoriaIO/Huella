@@ -79,22 +79,35 @@ export function Catalogo() {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-3xl bg-superficie px-6 py-10 sm:px-10">
-        <p className="text-xs font-semibold uppercase tracking-wide text-primario">
-          Refugios de Santa Cruz de la Sierra
-        </p>
-        <h1 className="mt-3 max-w-2xl text-3xl font-bold leading-tight text-primario sm:text-4xl">
-          Encuentra a tu próximo compañero
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-secundario">
-          Conoce a los animales que están disponibles para adopción responsable
-          en los refugios de la ciudad.
-        </p>
+      <section className="relative overflow-hidden rounded-[2.5rem] bg-primario px-6 py-10 text-white shadow-sm sm:px-12 sm:py-12">
+        <span
+          className="pointer-events-none absolute -right-6 -top-8 rotate-12 text-[8rem] opacity-10"
+          aria-hidden="true"
+        >
+          🐾
+        </span>
+        <div className="relative">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-bold ring-1 ring-white/20">
+            🐾 Refugios de Santa Cruz de la Sierra
+          </span>
+          <h1 className="mt-4 max-w-2xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">
+            Encuentra a tu próximo compañero
+          </h1>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-base">
+            Conocé a los animales que están disponibles para adopción
+            responsable en los refugios de la ciudad.
+          </p>
+        </div>
       </section>
 
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-texto">Animales disponibles</h2>
+          <p className="text-xs font-bold uppercase tracking-widest text-primario">
+            Catálogo
+          </p>
+          <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-texto">
+            Animales disponibles
+          </h2>
           <p className="mt-1 text-sm text-secundario">
             {cargando
               ? "Buscando animales..."
@@ -107,7 +120,7 @@ export function Catalogo() {
         </div>
 
         <div
-          className="flex rounded-xl border border-primario/15 bg-white p-1 text-sm font-semibold"
+          className="flex rounded-full border border-primario/10 bg-white p-1.5 text-sm font-bold shadow-sm"
           role="group"
           aria-label="Filtrar por especie"
         >
@@ -116,9 +129,9 @@ export function Catalogo() {
               key={opcion.valor}
               type="button"
               onClick={() => setFiltro(opcion.valor)}
-              className={`rounded-lg px-3 py-2 transition ${
+              className={`rounded-full px-4 py-2 transition ${
                 filtro === opcion.valor
-                  ? "bg-primario text-white"
+                  ? "bg-primario text-white shadow-sm"
                   : "text-secundario hover:bg-superficie hover:text-primario"
               }`}
             >
@@ -136,8 +149,11 @@ export function Catalogo() {
           onReintentar={() => setRecarga((valor) => valor + 1)}
         />
       ) : animalesFiltrados.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-primario/20 bg-white p-10 text-center">
-          <p className="text-lg font-semibold text-texto">
+        <div className="rounded-[2rem] border border-dashed border-primario/20 bg-white p-10 text-center shadow-sm">
+          <p className="text-2xl" aria-hidden="true">
+            🐾
+          </p>
+          <p className="mt-2 text-lg font-extrabold text-texto">
             No hay animales para mostrar
           </p>
           <p className="mt-2 text-sm text-secundario">
@@ -150,7 +166,7 @@ export function Catalogo() {
             <Link
               key={animal.id}
               to={`/animales/${animal.id}`}
-              className="group overflow-hidden rounded-2xl border border-black/5 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              className="group overflow-hidden rounded-[2rem] border border-black/5 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <ImagenAnimal
@@ -158,18 +174,18 @@ export function Catalogo() {
                   nombre={animal.nombre}
                   className="h-full w-full transition duration-300 group-hover:scale-[1.03]"
                 />
-                <div className="absolute left-3 top-3">
+                <div className="absolute left-4 top-4">
                   <EtiquetaEstado estado={animal.estado} />
                 </div>
               </div>
 
-              <div className="p-5">
+              <div className="p-6">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <h3 className="text-lg font-bold text-texto">
+                    <h3 className="text-xl font-extrabold text-texto">
                       {animal.nombre}
                     </h3>
-                    <p className="mt-0.5 text-sm text-secundario">
+                    <p className="mt-1 text-sm text-secundario">
                       {capitalizar(animal.especie)}
                       {animal.raza !== null && animal.raza !== ""
                         ? ` · ${animal.raza}`
@@ -177,14 +193,14 @@ export function Catalogo() {
                     </p>
                   </div>
                   <span
-                    className="text-lg text-primario transition group-hover:translate-x-0.5"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-superficie text-primario transition group-hover:translate-x-0.5"
                     aria-hidden="true"
                   >
                     →
                   </span>
                 </div>
 
-                <p className="mt-3 text-xs text-secundario">
+                <p className="mt-4 text-xs font-medium text-secundario">
                   {refugiosPorId.get(animal.refugioId)?.nombre ??
                     `Refugio #${animal.refugioId}`}
                 </p>

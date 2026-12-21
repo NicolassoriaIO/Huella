@@ -71,8 +71,8 @@ export function FichaAnimal() {
   return (
     <div className="space-y-6">
       <Link
-        to="/"
-        className="inline-flex items-center gap-2 text-sm font-semibold text-primario transition hover:text-primario-oscuro"
+        to="/catalogo"
+        className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-primario shadow-sm transition hover:bg-superficie"
       >
         ← Volver al catálogo
       </Link>
@@ -87,17 +87,17 @@ export function FichaAnimal() {
           }
         />
       ) : (
-        <article className="grid gap-8 overflow-hidden rounded-3xl border border-black/5 bg-white p-5 shadow-sm md:grid-cols-2 md:p-8">
+        <article className="grid gap-8 overflow-hidden rounded-[2.5rem] border border-black/5 bg-white p-5 shadow-sm md:grid-cols-2 md:p-10">
           <ImagenAnimal
             fotoUrl={animal.fotoUrl}
             nombre={animal.nombre}
-            className="h-72 w-full rounded-2xl md:h-full md:min-h-[360px]"
+            className="h-80 w-full rounded-[2rem] md:h-full md:min-h-[400px]"
           />
 
           <div className="flex flex-col">
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2">
               <EtiquetaEstado estado={animal.estado} />
-              <span className="rounded-full bg-fondo px-2.5 py-1 text-xs font-semibold text-secundario">
+              <span className="rounded-full bg-superficie px-3 py-1 text-xs font-bold text-primario">
                 {capitalizar(animal.especie)}
                 {animal.raza !== null && animal.raza !== ""
                   ? ` · ${animal.raza}`
@@ -105,26 +105,26 @@ export function FichaAnimal() {
               </span>
             </div>
 
-            <h1 className="mt-4 text-3xl font-bold leading-tight text-texto sm:text-4xl">
+            <h1 className="mt-4 text-4xl font-extrabold leading-[1.08] tracking-tight text-texto sm:text-5xl">
               {animal.nombre}
             </h1>
 
-            <div className="mt-5">
-              <h2 className="text-sm font-bold text-texto">
+            <div className="mt-6">
+              <h2 className="text-xs font-bold uppercase tracking-widest text-primario">
                 Sobre {animal.nombre}
               </h2>
-              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-secundario">
+              <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-secundario sm:text-base">
                 {animal.descripcion !== null && animal.descripcion !== ""
                   ? animal.descripcion
                   : "Este animal todavía no tiene una descripción disponible."}
               </p>
             </div>
 
-            <div className="mt-6 rounded-2xl bg-fondo p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-secundario">
+            <div className="mt-7 rounded-3xl bg-superficie/70 p-5">
+              <p className="text-xs font-bold uppercase tracking-widest text-primario">
                 Refugio
               </p>
-              <p className="mt-1 font-semibold text-texto">
+              <p className="mt-1.5 text-lg font-extrabold text-texto">
                 {refugio?.nombre ?? `Refugio #${animal.refugioId}`}
               </p>
               {refugio?.ciudad !== undefined && (
@@ -137,7 +137,7 @@ export function FichaAnimal() {
             <div className="mt-7">
               <Link
                 to={`/animales/${animal.id}/solicitud`}
-                className="inline-flex w-full items-center justify-center rounded-xl bg-primario px-5 py-3 text-sm font-semibold text-white transition hover:bg-primario-oscuro sm:w-auto"
+                className="inline-flex w-full items-center justify-center rounded-full bg-primario px-7 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-primario-oscuro sm:w-auto"
               >
                 Solicitar adopción
               </Link>

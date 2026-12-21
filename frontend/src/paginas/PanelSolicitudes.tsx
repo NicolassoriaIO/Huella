@@ -98,11 +98,11 @@ export function PanelSolicitudes() {
 
   return (
     <div className="space-y-7">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-primario">
+      <div className="rounded-[2.5rem] bg-superficie p-6 sm:p-9">
+        <p className="text-xs font-bold uppercase tracking-widest text-primario">
           Panel del refugio
         </p>
-        <h1 className="mt-1 text-2xl font-bold text-texto sm:text-3xl">
+        <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-texto sm:text-4xl">
           Solicitudes recibidas
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-secundario">
@@ -121,7 +121,7 @@ export function PanelSolicitudes() {
           onReintentar={() => setRecarga((valor) => valor + 1)}
         />
       ) : solicitudes.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-primario/20 bg-white p-10 text-center">
+        <div className="rounded-[2rem] border border-dashed border-primario/20 bg-white p-10 text-center shadow-sm">
           <p className="text-lg font-semibold text-texto">
             Todavía no recibiste solicitudes
           </p>
@@ -145,7 +145,7 @@ export function PanelSolicitudes() {
               return (
                 <article
                   key={solicitud.id}
-                  className="rounded-3xl border border-black/5 bg-white p-5 shadow-sm sm:p-6"
+                  className="rounded-[2rem] border border-black/5 bg-white p-5 shadow-sm sm:p-7"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
@@ -249,7 +249,7 @@ export function PanelSolicitudes() {
                           }))
                         }
                         placeholder="Podés dejar una observación sobre esta solicitud."
-                        className="w-full resize-y rounded-xl border border-[#cfdcd5] bg-white px-3.5 py-2.5 text-sm text-texto outline-none transition placeholder:text-secundario/70 focus:border-primario focus:ring-2 focus:ring-primario/15"
+                        className="w-full resize-y rounded-2xl border border-[#cfdcd5] bg-white px-4 py-3 text-sm text-texto outline-none transition placeholder:text-secundario/70 focus:border-primario focus:ring-2 focus:ring-primario/15"
                       />
 
                       <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -259,7 +259,7 @@ export function PanelSolicitudes() {
                           onClick={() => {
                             void manejarCambio(solicitud.id, "APROBADA");
                           }}
-                          className="inline-flex items-center justify-center rounded-xl bg-primario px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primario-oscuro disabled:cursor-not-allowed disabled:opacity-60"
+                          className="inline-flex items-center justify-center rounded-full bg-primario px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-primario-oscuro disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           {procesando ? "Procesando..." : "Aprobar solicitud"}
                         </button>
@@ -269,7 +269,7 @@ export function PanelSolicitudes() {
                           onClick={() => {
                             void manejarCambio(solicitud.id, "RECHAZADA");
                           }}
-                          className="inline-flex items-center justify-center rounded-xl border border-[#d9a79f] bg-white px-4 py-2.5 text-sm font-semibold text-[#8a3328] transition hover:bg-[#fff7f5] disabled:cursor-not-allowed disabled:opacity-60"
+                          className="inline-flex items-center justify-center rounded-full border border-[#d9a79f] bg-white px-5 py-2.5 text-sm font-bold text-[#8a3328] transition hover:bg-[#fff7f5] disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           Rechazar solicitud
                         </button>

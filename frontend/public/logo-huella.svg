@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 460" fill="none">
+  <path d="M230 372 C 170 320 38 232 38 132 C 38 68 86 26 146 26 C 186 26 214 48 230 82 C 246 48 274 26 314 26 C 374 26 422 68 422 132 C 422 232 290 320 230 372 Z" fill="#ABD181" stroke="#333333" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M78 352 C 54 352 34 342 28 318 C 25 304 42 298 49 316 C 54 332 68 342 92 344 Z" fill="#F7C94B" stroke="#333333" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M175 202 C 122 212 84 248 68 306 C 60 334 50 366 37 387 C 31 398 39 412 54 412 L 96 412 C 112 424 140 428 168 426 L 250 418 C 270 416 282 400 278 380 L 260 270 Z" fill="#F7C94B" stroke="#333333" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M165 88 L128 70 Q112 64 104 82 L94 112 Q89 127 106 133 L150 145 Z" fill="#F7C94B" stroke="#333333" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M285 88 L322 70 Q338 64 346 82 L356 112 Q361 127 344 133 L300 145 Z" fill="#F7C94B" stroke="#333333" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M158 92 Q158 72 180 72 L270 72 Q292 72 292 92 L292 166 Q292 206 250 216 L200 216 Q158 206 158 166 Z" fill="#F7C94B" stroke="#333333" stroke-width="20" stroke-linejoin="round"/>
+  <rect x="200" y="132" width="11" height="11" rx="2" fill="#333333"/>
+  <rect x="239" y="132" width="11" height="11" rx="2" fill="#333333"/>
+  <rect x="210" y="166" width="30" height="12" rx="2" fill="#333333"/>
+  <path d="M282 318 C 268 348 266 380 284 406 C 292 418 310 422 332 422 L 424 422 C 446 422 458 404 444 390 C 422 374 406 354 404 328 C 402 302 386 284 360 280 L 320 290 Z" fill="#DDDDDD" stroke="#333333" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M270 268 L248 216 Q245 206 255 209 L298 228 L312 220 L348 220 L362 228 L405 209 Q415 206 412 216 L390 268 L386 316 Q386 336 366 336 L294 336 Q274 336 274 316 Z" fill="#DDDDDD" stroke="#333333" stroke-width="20" stroke-linejoin="round"/>
+  <rect x="303" y="267" width="12" height="12" rx="2" fill="#333333"/>
+  <rect x="345" y="267" width="12" height="12" rx="2" fill="#333333"/>
+  <rect x="325" y="288" width="12" height="9" rx="2" fill="#333333"/>
+  <path d="M272 284 L232 272 M270 300 L228 304 M274 316 L238 330 M390 284 L430 272 M392 300 L432 304 M388 316 L424 330" stroke="#333333" stroke-width="12" stroke-linecap="round"/>
+</svg>

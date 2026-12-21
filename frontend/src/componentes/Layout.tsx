@@ -3,7 +3,7 @@ import { Link, Outlet, useNavigate } from "react-router";
 import { useSesion } from "../contexto/sesion";
 
 const enlaceBase =
-  "rounded-lg px-3 py-2 transition hover:bg-superficie hover:text-primario";
+  "rounded-full px-4 py-2 transition hover:bg-superficie hover:text-primario";
 
 export function Layout() {
   const { usuario, cerrarSesion } = useSesion();
@@ -24,24 +24,29 @@ export function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col bg-fondo text-texto">
-      <header className="sticky top-0 z-20 border-b border-[#dbe5df] bg-fondo/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+      <header className="sticky top-0 z-20 border-b border-[#e7eee9] bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primario text-sm font-bold text-white">
-              H
-            </span>
+            <img
+              src="/logo-huella.svg"
+              alt=""
+              className="h-12 w-12 shrink-0"
+            />
             <span className="leading-tight">
-              <span className="block text-lg font-bold text-primario">
+              <span className="block text-xl font-extrabold tracking-tight text-primario">
                 Huella
               </span>
-              <span className="block text-[11px] text-secundario">
+              <span className="block text-[11px] font-medium text-secundario">
                 Adopción responsable
               </span>
             </span>
           </Link>
 
-          <nav className="flex flex-wrap items-center gap-1 text-sm font-medium">
+          <nav className="flex flex-wrap items-center gap-1 text-sm font-semibold">
             <Link to="/" className={`${enlaceBase} text-secundario`}>
+              Inicio
+            </Link>
+            <Link to="/catalogo" className={`${enlaceBase} text-secundario`}>
               Catálogo
             </Link>
 
@@ -59,7 +64,7 @@ export function Layout() {
                 >
                   Solicitudes
                 </Link>
-                <span className="hidden px-2 text-xs text-secundario lg:inline">
+                <span className="hidden px-2 text-xs font-medium text-secundario lg:inline">
                   {usuario.correo}
                 </span>
                 <button
@@ -68,7 +73,7 @@ export function Layout() {
                     void manejarSalida();
                   }}
                   disabled={saliendo}
-                  className="rounded-lg border border-primario/20 px-3 py-2 font-semibold text-primario transition hover:bg-superficie disabled:opacity-60"
+                  className="rounded-full border border-primario/20 px-4 py-2 font-semibold text-primario transition hover:bg-superficie disabled:opacity-60"
                 >
                   {saliendo ? "Saliendo..." : "Cerrar sesión"}
                 </button>
@@ -76,7 +81,7 @@ export function Layout() {
             ) : (
               <Link
                 to="/login"
-                className="rounded-lg bg-primario px-4 py-2 font-semibold text-white transition hover:bg-primario-oscuro"
+                className="rounded-full bg-primario px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-primario-oscuro"
               >
                 Ingresar
               </Link>
@@ -85,12 +90,31 @@ export function Layout() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
         <Outlet />
       </main>
 
-      <footer className="border-t border-[#dbe5df] px-4 py-6 text-center text-xs text-secundario">
-        Huella · Adopciones responsables en Santa Cruz de la Sierra
+      <footer className="border-t border-[#e7eee9] bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-7 text-sm text-secundario sm:px-6">
+          <div>
+            <p className="font-extrabold text-primario">Huella</p>
+            <p className="mt-1 text-xs">
+              Adopciones responsables en Santa Cruz de la Sierra.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-x-5 gap-y-1 text-xs font-semibold">
+            <Link to="/" className="transition hover:text-primario">
+              Inicio
+            </Link>
+            <Link to="/catalogo" className="transition hover:text-primario">
+              Catálogo
+            </Link>
+            <Link to="/login" className="transition hover:text-primario">
+              Acceso para refugios
+            </Link>
+          </div>
+          <p className="text-xs">Hecho en Santa Cruz, Bolivia.</p>
+        </div>
       </footer>
     </div>
   );

@@ -13,7 +13,7 @@ export function NoEncontrada() {
         Puede que la dirección esté mal escrita o que la página ya no exista.
       </p>
       <Link
-        to="/"
+        to="/catalogo"
         className="mt-6 inline-flex items-center justify-center rounded-xl bg-primario px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primario-oscuro"
       >
         Volver al catálogo

@@ -4,6 +4,7 @@ import { RutaProtegida } from "./componentes/RutaProtegida";
 import { SesionProvider } from "./contexto/SesionProvider";
 import { Catalogo } from "./paginas/Catalogo";
 import { FichaAnimal } from "./paginas/FichaAnimal";
+import { Inicio } from "./paginas/Inicio";
 import { Login } from "./paginas/Login";
 import { NoEncontrada } from "./paginas/NoEncontrada";
 import { PanelAnimales } from "./paginas/PanelAnimales";
@@ -16,7 +17,8 @@ function App() {
       <SesionProvider>
         <Routes>
           <Route element={<Layout />}>
-            <Route path="/" element={<Catalogo />} />
+            <Route path="/" element={<Inicio />} />
+            <Route path="/catalogo" element={<Catalogo />} />
             <Route path="/animales/:id" element={<FichaAnimal />} />
             <Route
               path="/animales/:id/solicitud"

@@ -6,7 +6,7 @@ import { MensajeError } from "../componentes/MensajeError";
 import { useSesion } from "../contexto/sesion";
 
 const claseInput =
-  "w-full rounded-xl border border-[#cfdcd5] bg-white px-3.5 py-2.5 text-sm text-texto outline-none transition placeholder:text-secundario/70 focus:border-primario focus:ring-2 focus:ring-primario/15";
+  "w-full rounded-2xl border border-[#cfdcd5] bg-white px-4 py-3 text-sm text-texto outline-none transition placeholder:text-secundario/70 focus:border-primario focus:ring-2 focus:ring-primario/15";
 
 export function Login() {
   const { usuario, cargando, iniciarSesion } = useSesion();
@@ -53,27 +53,36 @@ export function Login() {
 
   return (
     <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2 md:items-center">
-      <section className="hidden rounded-3xl bg-superficie p-8 md:block">
-        <p className="text-xs font-semibold uppercase tracking-wide text-primario">
-          Panel de refugios
-        </p>
-        <h1 className="mt-3 text-3xl font-bold leading-tight text-primario">
-          Cuidá a los animales desde tu refugio
-        </h1>
-        <p className="mt-4 text-sm leading-relaxed text-secundario">
-          Ingresá para ver los animales de tu refugio, crear nuevas fichas y
-          revisar las solicitudes de adopción recibidas.
-        </p>
-        <div className="mt-8 rounded-2xl bg-white/70 p-4 text-xs leading-relaxed text-secundario">
-          El acceso está reservado para personas autorizadas por cada refugio.
+      <section className="relative hidden overflow-hidden rounded-[2.5rem] bg-primario p-8 text-white shadow-sm md:block">
+        <span
+          className="pointer-events-none absolute -bottom-6 -right-4 rotate-12 text-[8rem] opacity-10"
+          aria-hidden="true"
+        >
+          🐾
+        </span>
+        <div className="relative">
+          <p className="text-xs font-bold uppercase tracking-widest text-white/75">
+            Panel de refugios
+          </p>
+          <h1 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+            Cuidá a los animales desde tu refugio
+          </h1>
+          <p className="mt-4 text-sm leading-relaxed text-white/80">
+            Ingresá para ver los animales de tu refugio, crear nuevas fichas y
+            revisar las solicitudes de adopción recibidas.
+          </p>
+          <div className="mt-8 rounded-3xl bg-white/10 p-4 text-xs leading-relaxed text-white/80 ring-1 ring-white/15">
+            El acceso está reservado para personas autorizadas por cada
+            refugio.
+          </div>
         </div>
       </section>
 
-      <section className="rounded-3xl border border-black/5 bg-white p-6 shadow-sm sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-wide text-primario">
+      <section className="rounded-[2.5rem] border border-black/5 bg-white p-6 shadow-sm sm:p-9">
+        <p className="text-xs font-bold uppercase tracking-widest text-primario">
           Iniciar sesión
         </p>
-        <h2 className="mt-2 text-2xl font-bold text-texto">
+        <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-texto">
           Acceso para refugios
         </h2>
         <p className="mt-2 text-sm text-secundario">
@@ -124,7 +133,7 @@ export function Login() {
           <button
             type="submit"
             disabled={enviando}
-            className="inline-flex w-full items-center justify-center rounded-xl bg-primario px-5 py-3 text-sm font-semibold text-white transition hover:bg-primario-oscuro disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center rounded-full bg-primario px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-primario-oscuro disabled:cursor-not-allowed disabled:opacity-60"
           >
             {enviando ? "Ingresando..." : "Ingresar"}
           </button>
@@ -132,7 +141,7 @@ export function Login() {
 
         <p className="mt-6 text-center text-xs text-secundario">
           <Link
-            to="/"
+            to="/catalogo"
             className="font-semibold text-primario transition hover:text-primario-oscuro"
           >
             ← Volver al catálogo

@@ -27,7 +27,7 @@ const FORMULARIO_VACIO: FormularioSolicitud = {
 };
 
 const claseInput =
-  "w-full rounded-xl border border-[#cfdcd5] bg-white px-3.5 py-2.5 text-sm text-texto outline-none transition placeholder:text-secundario/70 focus:border-primario focus:ring-2 focus:ring-primario/15";
+  "w-full rounded-2xl border border-[#cfdcd5] bg-white px-4 py-3 text-sm text-texto outline-none transition placeholder:text-secundario/70 focus:border-primario focus:ring-2 focus:ring-primario/15";
 
 export function Solicitud() {
   const { id } = useParams();
@@ -130,7 +130,7 @@ export function Solicitud() {
     return (
       <div className="space-y-4">
         <Link
-          to="/"
+          to="/catalogo"
           className="inline-flex items-center gap-2 text-sm font-semibold text-primario transition hover:text-primario-oscuro"
         >
           ← Volver al catálogo
@@ -142,7 +142,7 @@ export function Solicitud() {
 
   if (solicitudCreada !== null) {
     return (
-      <div className="mx-auto max-w-2xl space-y-5 rounded-3xl border border-black/5 bg-white p-6 text-center shadow-sm sm:p-10">
+      <div className="mx-auto max-w-2xl space-y-5 rounded-[2.5rem] border border-black/5 bg-white p-6 text-center shadow-sm sm:p-10">
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-superficie text-2xl text-primario">
           ✓
         </div>
@@ -163,13 +163,13 @@ export function Solicitud() {
         <div className="flex flex-wrap justify-center gap-3 pt-2">
           <Link
             to={`/animales/${animal.id}`}
-            className="inline-flex items-center justify-center rounded-xl border border-primario/20 bg-white px-4 py-2.5 text-sm font-semibold text-primario transition hover:bg-superficie"
+            className="inline-flex items-center justify-center rounded-full border border-primario/20 bg-white px-5 py-2.5 text-sm font-bold text-primario transition hover:bg-superficie"
           >
             Volver a la ficha
           </Link>
           <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-xl bg-primario px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-primario-oscuro"
+            to="/catalogo"
+            className="inline-flex items-center justify-center rounded-full bg-primario px-5 py-2.5 text-sm font-bold text-white transition hover:bg-primario-oscuro"
           >
             Ver más animales
           </Link>
@@ -182,17 +182,17 @@ export function Solicitud() {
     <div className="space-y-6">
       <Link
         to={`/animales/${animal.id}`}
-        className="inline-flex items-center gap-2 text-sm font-semibold text-primario transition hover:text-primario-oscuro"
+        className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-bold text-primario shadow-sm transition hover:bg-superficie"
       >
         ← Volver a la ficha
       </Link>
 
       <div className="grid gap-8 lg:grid-cols-3">
-        <section className="rounded-3xl border border-black/5 bg-white p-5 shadow-sm sm:p-8 lg:col-span-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-primario">
+        <section className="rounded-[2.5rem] border border-black/5 bg-white p-6 shadow-sm sm:p-10 lg:col-span-2">
+          <p className="text-xs font-bold uppercase tracking-widest text-primario">
             Formulario de adopción
           </p>
-          <h1 className="mt-2 text-2xl font-bold leading-tight text-texto sm:text-3xl">
+          <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight text-texto sm:text-4xl">
             Quiero adoptar a {animal.nombre}
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-secundario">
@@ -317,7 +317,7 @@ export function Solicitud() {
               <button
                 type="submit"
                 disabled={enviando}
-                className="inline-flex items-center justify-center rounded-xl bg-primario px-5 py-3 text-sm font-semibold text-white transition hover:bg-primario-oscuro disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center rounded-full bg-primario px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-primario-oscuro disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {enviando ? "Enviando solicitud..." : "Enviar solicitud"}
               </button>
@@ -328,7 +328,7 @@ export function Solicitud() {
           </form>
         </section>
 
-        <aside className="h-fit rounded-3xl border border-black/5 bg-white p-5 shadow-sm">
+        <aside className="h-fit rounded-[2.5rem] border border-black/5 bg-white p-6 shadow-sm">
           <p className="text-xs font-semibold uppercase tracking-wide text-secundario">
             Animal seleccionado
           </p>
